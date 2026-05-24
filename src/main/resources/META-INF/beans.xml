@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="https://jakarta.ee/xml/ns/jakartaee"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/beans_4_0.xsd"
+       version="4.0" bean-discovery-mode="all">
+
+    <!-- 3.1 CDI Alternative: Uncomment to activate PremiumPricingStrategy -->
+    <alternatives>
+        <!-- <class>com.book.book.cdi.PremiumPricingStrategy</class> -->
+        <!-- Change the above to test different pricing strategies -->
+    </alternatives>
+
+    <!-- 3.3 CDI Interceptor: Enabled -->
+    <interceptors>
+        <class>com.library.interceptor.LogInterceptor</class>
+    </interceptors>
+
+    <!-- 3.4 CDI Decorator: Enabled -->
+    <decorators>
+        <class>com.library.decorator.BookPriceDecorator</class>
+    </decorators>
+</beans>
